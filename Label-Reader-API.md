@@ -32,8 +32,11 @@ We will match the different parts and return ```[Ro3, RackB2]```.
 We may mismatch some parts of the regex if they are only made from 1 or 2 characters but in the end, we catch a lot of the labels that would not have been read otherwise.
 
 # Reading the logs
+
 Below is an example of a log produced while reading a label
+
 ![image](https://user-images.githubusercontent.com/91050310/182584489-d76f13f9-ca4a-49f7-b2e9-d459ec3d5657.png)*
+
 ![image](https://user-images.githubusercontent.com/91050310/182585058-d3bb8534-e2c3-4019-ac89-1751f4df33dd.png)
 
 
