@@ -1,4 +1,5 @@
 1. [Architecture of the label reader API](#Architecture-of-the-label-reader-API)
+2. [Easy OCR and its drawbacks](#Easy-OCR-and-its-drawbacks)
 2. [Reading the logs](#Reading-the-logs)
 3. [Label_regular vs label_specific](#label_regular-vs-label_specific)
 4. [Output of the Python Server in label_regular](#Output-of-the-Python-Server-in-label_regular-(```ogLabelServer.py```))
@@ -6,6 +7,15 @@
 # Architecture of the label reader API
 
 ![OGrEE-AR backend flowchart](https://user-images.githubusercontent.com/91050310/182568238-506cd66d-222e-45ee-bc37-8cb1a670eeb7.jpg)
+
+# Easy OCR and its drawbacks
+To make Optical Character Recognition (OCR), we used the easy OCR module available at the following link:
+https://github.com/JaidedAI/EasyOCR
+
+EasyOCR is nice to use because the installation is quite simple and it works whether you have GPUs or not. It is very effective to read texts but can still be used to read characters that do not have a meaning (e.g: a label of a rack) even though it is a little bit less precise.
+Some of the flaws of easy OCR are that it can only read from left to right/top to bottom and that it sometimes cuts labels into several parts. 
+This was quite an issue for us as we are using regular expressions, so if the label is cut, it cannot be matched.
+To solve this issue, we decided to split the regular expression into multiple parts to ensure the matching.
 
 
 # Reading the logs
