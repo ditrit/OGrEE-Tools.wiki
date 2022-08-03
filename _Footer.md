@@ -2,7 +2,8 @@
 
 ## Architecture of the label reader API
 
-![image](https://user-images.githubusercontent.com/91050310/182563848-602fcb13-4e8e-4bb1-98ac-154f2161bb65.png)
+![OGrEE-AR backend flowchart](https://user-images.githubusercontent.com/91050310/182568238-506cd66d-222e-45ee-bc37-8cb1a670eeb7.jpg)
+
 
 ## Reading the log
 
