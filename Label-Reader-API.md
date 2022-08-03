@@ -1,8 +1,8 @@
 1. [Architecture of the label reader API](#Architecture-of-the-label-reader-API)
 2. [Easy OCR and its drawbacks](#Easy-OCR-and-its-drawbacks)
-2. [Reading the logs](#Reading-the-logs)
-3. [Label_regular vs label_specific](#label_regular-vs-label_specific)
-4. [Output of the Python Server in label_regular](#Output-of-the-Python-Server-in-label_regular-(```ogLabelServer.py```))
+3. [Reading the logs](#Reading-the-logs)
+4. [Label_regular vs label_specific](#label_regular-vs-label_specific)
+5. [Output of the Python Server in label_regular](#Output-of-the-Python-Server-in-label_regular-(```ogLabelServer.py```))
 
 # Architecture of the label reader API
 
@@ -13,14 +13,29 @@ To make Optical Character Recognition (OCR), we used the easy OCR module availab
 https://github.com/JaidedAI/EasyOCR
 
 EasyOCR is nice to use because the installation is quite simple and it works whether you have GPUs or not. It is very effective to read texts but can still be used to read characters that do not have a meaning (e.g: a label of a rack) even though it is a little bit less precise.
+
 Some of the flaws of easy OCR are that it can only read from left to right/top to bottom and that it sometimes cuts labels into several parts. 
 This was quite an issue for us as we are using regular expressions, so if the label is cut, it cannot be matched.
-To solve this issue, we decided to split the regular expression into multiple parts to ensure the matching.
 
+To solve this issue, we decided to split the regular expression into multiple parts to ensure the matching. e.g: ```Ro[1-3]-Rack[A-B][0-9]``` --> ```Ro[1-3]```,```Rack[A-B][0-9]```
+
+When trying to read: ```Ro3-RackB2```, if easy OCR reads:
+
+Line 1: ```Ro3```
+
+Line 2: ```-```
+
+Line 3: ```RackB2```
+
+We will match the different parts and return ```[Ro3, RackB2]```.
+
+We may mismatch some parts of the regex if they are only made from 1 or 2 characters but in the end, we catch a lot of the labels that would not have been read otherwise.
 
 # Reading the logs
+Below is an example of a log produced while reading a label
+![image](https://user-images.githubusercontent.com/91050310/182584489-d76f13f9-ca4a-49f7-b2e9-d459ec3d5657.png)*
+![image](https://user-images.githubusercontent.com/91050310/182585058-d3bb8534-e2c3-4019-ac89-1751f4df33dd.png)
 
-# How is label_regular working?
 
 
 # label_regular vs label_specific
