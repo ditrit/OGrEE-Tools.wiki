@@ -6,7 +6,7 @@
 
 # Architecture of the label reader API
 
-![OGrEE-AR backend flowchart](https://user-images.githubusercontent.com/91050310/182568238-506cd66d-222e-45ee-bc37-8cb1a670eeb7.jpg)
+<img src="https://user-images.githubusercontent.com/91050310/182568238-506cd66d-222e-45ee-bc37-8cb1a670eeb7.jpg" width="3000">
 
 # Easy OCR and its drawbacks
 To make Optical Character Recognition (OCR), we used the easy OCR module available at the following link:
@@ -35,12 +35,19 @@ We may mismatch some parts of the regex if they are only made from 1 or 2 charac
 
 Below is an example of a log produced while reading a label
 
-![image](https://user-images.githubusercontent.com/91050310/182584489-d76f13f9-ca4a-49f7-b2e9-d459ec3d5657.png)*
+![Log1](https://user-images.githubusercontent.com/91050310/183058076-75da3a61-8b12-4c9b-9b4d-e1428435164d.png)
+![Log2](https://user-images.githubusercontent.com/91050310/183055818-e216f812-2a08-4c0d-8613-9503fffee6fe.jpg)
 
-![image](https://user-images.githubusercontent.com/91050310/182585058-d3bb8534-e2c3-4019-ac89-1751f4df33dd.png)
+You can see numbers on these logs. I added them to highlight the process of the script.
+1. Reading informations from the images sent from the Hololens2.
+2. Comparing tenant and deviceType received with .conf.json to find associated full regular expressions.
+3. Checking if the pair tenant/site is correct with an API call.
+4. Crop the image using the color in .conf.json associated to the full regular expression.
+5. Read text line by line on cropped image and compare with 1st part of the regex. Repeat with next regular expression parts.
+6. If there was no match with the 1st full regular expressions on the cropped image, read text line by line on full image and compare with 1st part of the regex.
+7. If there was no match with the 1st full regular expressions on the full image, repeat Process from Step 6 with next full regular expressions (not represented).
 
-
-
+I decided to use this process to optimize the processing time of the script. The most costly part (in time) is reading the characters on an image using easyOCR. We try to read on a cropped image to reduce the time needed to read the character. If it did not work we use the whole image (which a lot longer). If there were no match with the 1st full regular expression, we can directly reuse the characters that were read on the full image (we do not need to do it again) so we skip the steps with the cropped image.
 # label_regular vs label_specific
 
 label_regular is set to work for any use case by not doing any correction to the text read with esayOCR. Hence, they are less precise but can be adapted to another regular expression. 
